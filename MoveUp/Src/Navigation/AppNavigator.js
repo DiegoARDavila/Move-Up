@@ -1,7 +1,7 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import IntroScreen from '../Screens/IntroScreen';
+import IntroScreen from '../Screens/IntroScreens';
 
-const tab = createBottomTabNavigator();
+const Tab = createBottomTabNavigator();
 
 export default function AppNavigator() {
     return (

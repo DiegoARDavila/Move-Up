@@ -15,6 +15,8 @@ import ProfileScreen from '../Screens/ProfileScreen';
 import SettingsScreen from '../Screens/SettingsScreen';
 import AccessibilityScreen from '../Screens/AccessibilityScreen';
 import PrivacyScreen from '../Screens/PrivacyScreen';
+import LevelScreen from '../Screens/LevelScreen';
+import FrequencyScreen from '../Screens/FrequencyScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -24,6 +26,8 @@ export default function RootNavigator() {
       {/* Onboarding e autenticação */}
       <Stack.Screen name="Intro" component={IntroScreen} />
       <Stack.Screen name="Objective" component={ObjectiveScreen} />
+      <Stack.Screen name="Level" component={LevelScreen} />
+      <Stack.Screen name="Frequency" component={FrequencyScreen} />
       <Stack.Screen name="Welcome" component={WelcomeScreen} />
       <Stack.Screen name="Login" component={LoginScreen} />
       <Stack.Screen name="Signup" component={SignupScreen} />

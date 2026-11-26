@@ -1,24 +1,14 @@
 import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import { getWorkoutById } from '../Data/Workouts';
 import { colors, fonts, radius, spacing } from '../Theme';
 
 // Dados de exemplo (depois virão do armazenamento)
 const user = { name: 'Guilherme' };
 
-const nextWorkout = {
-  id: 'forca-superior',
-  title: 'Força Superior',
-  minutes: 42,
-  exercises: 8,
-};
-
-const recommended = {
-  id: 'mobilidade',
-  title: 'Mobilidade e Flexibilidade',
-  minutes: 30,
-  level: 'Iniciante',
-};
+const nextWorkout = getWorkoutById('forca-superior');
+const recommended = getWorkoutById('mobilidade');
 
 // Altura relativa de cada dia (0 a 1) e se o treino foi feito
 const week = [
@@ -32,7 +22,7 @@ const week = [
 ];
 
 const quickAccess = [
-  { label: 'Treinos', icon: 'add', route: 'Login' },
+  { label: 'Treinos', icon: 'add', route: 'Workouts' },
   { label: 'Histórico', icon: 'square-outline', route: 'History' },
   { label: 'Progresso', icon: 'bar-chart-outline', route: 'Progress' },
 ];
@@ -85,7 +75,7 @@ export default function HomeScreen({ navigation }) {
             <Text style={styles.nextLabel}>PRÓXIMO TREINO</Text>
             <Text style={styles.nextTitle}>{nextWorkout.title}</Text>
             <Text style={styles.nextMeta}>
-              {nextWorkout.minutes} min • {nextWorkout.exercises} exercícios
+              {nextWorkout.minutes} min • {nextWorkout.exerciseCount} exercícios
             </Text>
           </View>
           <Pressable
@@ -137,23 +127,6 @@ export default function HomeScreen({ navigation }) {
           </View>
           <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
         </Pressable>
-
-        {/* Acesso rápido */}
-        <Text style={styles.sectionTitle}>Acesso rápido</Text>
-        <View style={styles.quickRow}>
-          {quickAccess.map((item) => (
-            <Pressable
-              key={item.label}
-              style={({ pressed }) => [styles.quickCard, pressed && styles.pressed]}
-              onPress={() => navigation.navigate(item.route)}
-              accessibilityRole="button"
-              accessibilityLabel={`Ir para ${item.label}`}
-            >
-              <Ionicons name={item.icon} size={24} color={colors.primary} />
-              <Text style={styles.quickLabel}>{item.label}</Text>
-            </Pressable>
-          ))}
-        </View>
       </ScrollView>
     </SafeAreaView>
   );

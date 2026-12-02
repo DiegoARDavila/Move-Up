@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useFonts, Montserrat_600SemiBold, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
 import { Inter_400Regular, Inter_500Medium } from '@expo-google-fonts/inter';
 import RootNavigator from './Src/Navigation/RootNavigator';
+import { AuthProvider, useAuth } from './Src/Context/AuthContext';
 import { colors } from './Src/Theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -15,14 +16,16 @@ const navTheme = {
   colors: { ...DarkTheme.colors, background: colors.background, card: colors.background, primary: colors.primary, border: colors.border },
 };
 
-export default function App() {
+function AppContent() {
   const [loaded] = useFonts({ Montserrat_600SemiBold, Montserrat_700Bold, Inter_400Regular, Inter_500Medium });
+  const { loading: authLoading } = useAuth();
+  const ready = loaded && !authLoading;
 
   const onLayout = useCallback(() => {
-    if (loaded) SplashScreen.hideAsync();
-  }, [loaded]);
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
 
-  if (!loaded) return null;
+  if (!ready) return null;
 
   return (
     <View style={{ flex: 1 }} onLayout={onLayout}>
@@ -31,5 +34,13 @@ export default function App() {
         <RootNavigator />
       </NavigationContainer>
     </View>
+  );
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
   );
 }

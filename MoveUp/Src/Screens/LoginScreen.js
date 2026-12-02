@@ -7,19 +7,46 @@ import {
   KeyboardAvoidingView,
   Platform,
   StyleSheet,
+  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../Components/Button';
 import Input from '../Components/Input';
+import { useAuth, authErrorMessage } from '../Context/AuthContext';
 import { colors, fonts } from '../Theme';
 
 export default function LoginScreen({ navigation }) {
+  const { signIn, resetPassword } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  // Só navegação por enquanto: a autenticação real fica para depois
-  const handleLogin = () => {
-    navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
+  const handleLogin = async () => {
+    setError('');
+    setSubmitting(true);
+    try {
+      await signIn(email, password);
+      navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
+    } catch (e) {
+      setError(authErrorMessage(e));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleForgot = async () => {
+    if (!email.trim()) {
+      setError('Digite seu e-mail acima para receber o link de redefinição.');
+      return;
+    }
+    setError('');
+    try {
+      await resetPassword(email);
+      Alert.alert('Verifique seu e-mail', 'Enviamos um link para redefinir sua senha.');
+    } catch (e) {
+      setError(authErrorMessage(e));
+    }
   };
 
   return (
@@ -55,8 +82,10 @@ export default function LoginScreen({ navigation }) {
               autoCapitalize="none"
             />
 
+            {!!error && <Text style={styles.error}>{error}</Text>}
+
             <Pressable
-              onPress={() => {}}
+              onPress={handleForgot}
               style={styles.forgot}
               accessibilityRole="button"
               hitSlop={8}
@@ -66,7 +95,11 @@ export default function LoginScreen({ navigation }) {
           </View>
 
           <View style={styles.actions}>
-            <Button title="Entrar" onPress={handleLogin} />
+            <Button
+              title={submitting ? 'Entrando...' : 'Entrar'}
+              onPress={handleLogin}
+              disabled={submitting || !email.trim() || !password}
+            />
 
             <View style={styles.divider}>
               <View style={styles.line} />
@@ -97,6 +130,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   form: { marginTop: 36 },
+  error: { color: '#FF6B6B', fontFamily: fonts.body, fontSize: 14, marginBottom: 12 },
   forgot: { alignSelf: 'flex-end', marginTop: -4 },
   forgotText: { color: colors.primary, fontFamily: fonts.bodyMedium, fontSize: 14 },
   actions: { marginTop: 32, gap: 16 },

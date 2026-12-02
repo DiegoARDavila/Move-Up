@@ -12,16 +12,28 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Button from '../Components/Button';
 import Input from '../Components/Input';
+import { useAuth, authErrorMessage } from '../Context/AuthContext';
 import { colors, fonts } from '../Theme';
 
 export default function SignupScreen({ navigation }) {
+  const { signUp } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  // Só navegação por enquanto: o cadastro real fica para depois
-  const handleSignup = () => {
-    navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
+  const handleSignup = async () => {
+    setError('');
+    setSubmitting(true);
+    try {
+      await signUp(name, email, password);
+      navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
+    } catch (e) {
+      setError(authErrorMessage(e));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -80,7 +92,12 @@ export default function SignupScreen({ navigation }) {
           </View>
 
           <View style={styles.actions}>
-            <Button title="Criar conta" onPress={handleSignup} />
+            {!!error && <Text style={styles.error}>{error}</Text>}
+            <Button
+              title={submitting ? 'Criando conta...' : 'Criar conta'}
+              onPress={handleSignup}
+              disabled={submitting || !email.trim() || !password}
+            />
             <Text style={styles.terms}>Ao continuar, você concorda com os termos.</Text>
           </View>
         </ScrollView>
@@ -103,6 +120,7 @@ const styles = StyleSheet.create({
   },
   form: { marginTop: 32 },
   actions: { marginTop: 16, gap: 16 },
+  error: { color: '#FF6B6B', fontFamily: fonts.body, fontSize: 14 },
   terms: {
     color: colors.textMuted,
     fontFamily: fonts.body,

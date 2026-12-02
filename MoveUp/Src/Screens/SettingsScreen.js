@@ -3,17 +3,22 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ScreenHeader from '../Components/ScreenHeader';
 import MenuRow from '../Components/MenuRow';
 import comingSoon from '../Utils/ComingSoon';
+import { useAuth } from '../Context/AuthContext';
 import { colors, fonts, spacing } from '../Theme';
 
 export default function SettingsScreen({ navigation }) {
-  // Só navegação por enquanto: o logout real fica para depois
+  const { signOut } = useAuth();
+
   const handleLogout = () => {
     Alert.alert('Sair da conta?', 'Você precisará entrar novamente para continuar.', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Sair',
         style: 'destructive',
-        onPress: () => navigation.reset({ index: 0, routes: [{ name: 'Login' }] }),
+        onPress: async () => {
+          await signOut();
+          navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
+        },
       },
     ]);
   };

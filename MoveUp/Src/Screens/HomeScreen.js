@@ -3,9 +3,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { getWorkoutById } from '../Data/Workouts';
 import { colors, fonts, radius, spacing } from '../Theme';
+import { useProfile } from '../Context/ProfileContext';
 
-// Dados de exemplo (depois virão do armazenamento)
-const user = { name: 'Guilherme' };
+
 
 const nextWorkout = getWorkoutById('forca-superior');
 const recommended = getWorkoutById('mobilidade');
@@ -37,6 +37,7 @@ function getGreeting() {
 export default function HomeScreen({ navigation }) {
   const doneCount = week.filter((d) => d.done).length;
   const BAR_AREA = 130;
+  const { firstName } = useProfile();
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -64,7 +65,7 @@ export default function HomeScreen({ navigation }) {
         {/* Saudação */}
         <View style={styles.greeting}>
           <Text style={styles.title}>
-            {getGreeting()}, {user.name}!
+            {getGreeting()}, {firstName}!
           </Text>
           <Text style={styles.subtitle}>Vamos treinar hoje?</Text>
         </View>

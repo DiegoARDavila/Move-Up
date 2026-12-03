@@ -13,10 +13,12 @@ import { Ionicons } from '@expo/vector-icons';
 import Button from '../Components/Button';
 import Input from '../Components/Input';
 import { useAuth, authErrorMessage } from '../Context/AuthContext';
+import { useProfile } from '../Context/ProfileContext';
 import { colors, fonts } from '../Theme';
 
 export default function SignupScreen({ navigation }) {
   const { signUp } = useAuth();
+  const { createProfile } = useProfile();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,7 +29,15 @@ export default function SignupScreen({ navigation }) {
     setError('');
     setSubmitting(true);
     try {
-      await signUp(name, email, password);
+            const cred = await signUp(name, email, password);
+      try {
+        await createProfile(cred.user.uid, {
+          name: name.trim(),
+          email: cred.user.email,
+        });
+      } catch (e) {
+
+      }
       navigation.reset({ index: 0, routes: [{ name: 'Main' }] });
     } catch (e) {
       setError(authErrorMessage(e));

@@ -18,6 +18,7 @@ export default function ObjectiveScreen({ navigation }) {
       subtitle="Você pode mudar isso a qualquer momento."
       options={options}
       nextRoute="Level"
+      field="goal"
     />
   );
 }

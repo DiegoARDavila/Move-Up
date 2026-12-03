@@ -4,15 +4,14 @@ import ScreenHeader from '../Components/ScreenHeader';
 import MenuRow from '../Components/MenuRow';
 import { workoutsThisWeek } from '../Data/Stats';
 import { colors, fonts, radius, spacing } from '../Theme';
+import { useProfile } from '../Context/ProfileContext';
 
-// Dados de exemplo (depois virão do perfil salvo no cadastro/onboarding)
-const user = {
-  name: 'Guilherme',
-  level: 'Intermediário',
-  goal: 'Saúde geral',
-};
+
 
 export default function ProfileScreen({ navigation }) {
+
+const user = useProfile();
+
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -24,7 +23,9 @@ export default function ProfileScreen({ navigation }) {
           </View>
           <View style={styles.profileInfo}>
             <Text style={styles.name}>{user.name}</Text>
-            <Text style={styles.meta}>Treino adaptado • {user.level}</Text>
+            <Text style={styles.meta}>
+              Treino adaptado{user.level ? ` • ${user.level}` : ''}
+            </Text>
           </View>
         </View>
 

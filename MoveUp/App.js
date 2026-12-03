@@ -7,6 +7,7 @@ import { useFonts, Montserrat_600SemiBold, Montserrat_700Bold } from '@expo-goog
 import { Inter_400Regular, Inter_500Medium } from '@expo-google-fonts/inter';
 import RootNavigator from './Src/Navigation/RootNavigator';
 import { AuthProvider, useAuth } from './Src/Context/AuthContext';
+import { ProfileProvider } from './Src/Context/ProfileContext';
 import { colors } from './Src/Theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -40,7 +41,9 @@ function AppContent() {
 export default function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <ProfileProvider>
+        <AppContent />
+      </ProfileProvider>
     </AuthProvider>
   );
 }

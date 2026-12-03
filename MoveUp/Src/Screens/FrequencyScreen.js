@@ -16,6 +16,7 @@ export default function FrequencyScreen({ navigation }) {
       subtitle="Essa será sua meta de consistência."
       options={options}
       nextRoute="Welcome"
+      field="frequency"
     />
   );
 }

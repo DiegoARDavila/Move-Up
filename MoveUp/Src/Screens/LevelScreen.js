@@ -15,6 +15,7 @@ export default function LevelScreen({ navigation }) {
       subtitle="Assim ajustamos a intensidade dos treinos."
       options={options}
       nextRoute="Frequency"
+      field="level"
     />
   );
 }

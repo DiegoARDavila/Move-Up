@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ScreenHeader from '../Components/ScreenHeader';
 import ToggleRow from '../Components/ToggleRow';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { useAccessibility } from '../Context/AccessibilityContext';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
+// Os tamanhos de exemplo ("Aa") são fixos de propósito: mostram a diferença entre as opções
 const textSizes = [
   { id: 'normal', label: 'Normal', size: 16 },
   { id: 'large', label: 'Grande', size: 21 },
   { id: 'xlarge', label: 'Muito grande', size: 26 },
 ];
 
-// Cada grupo de opções, na ordem do protótipo
 const sections = [
   {
     title: 'Visão e movimento',
     options: [
-      { key: 'contrast', label: 'Alto contraste', description: 'Aumenta contraste em 30%' },
+      { key: 'contrast', label: 'Alto contraste', description: 'Cores mais fortes e bordas bem visíveis' },
       { key: 'reduceMotion', label: 'Reduzir animações', description: 'Menos transições e efeitos visuais' },
     ],
   },
@@ -24,24 +24,28 @@ const sections = [
     title: 'Feedback sensorial',
     options: [
       { key: 'haptics', label: 'Feedback tátil (vibração)', description: 'Vibra ao concluir séries e treinos' },
-      { key: 'screenReader', label: 'Leitor de tela', description: 'Compatível com TalkBack e VoiceOver' },
       { key: 'audio', label: 'Descrição em áudio', description: 'Narra os exercícios em voz alta' },
     ],
   },
 ];
 
 export default function AccessibilityScreen({ navigation }) {
-  // Só visual por enquanto: as preferências ainda não são salvas nem aplicadas
-  const [textSize, setTextSize] = useState('normal');
-  const [settings, setSettings] = useState({
-    contrast: false,
-    reduceMotion: false,
-    haptics: true,
-    screenReader: false,
-    audio: false,
-  });
+  const a11y = useAccessibility();
+  const { textSize, update, haptic, speak, screenReaderOn, openSystemSettings } = a11y;
 
-  const toggle = (key) => setSettings((s) => ({ ...s, [key]: !s[key] }));
+  const current = (key) => (key === 'reduceMotion' ? a11y.reduceMotionSetting : a11y[key]);
+
+  const toggle = (key) => {
+    const next = !current(key);
+    update(key, next);
+    if (key === 'haptics' && next) {
+      // Pequeno teste para a pessoa sentir que a vibração está ligada
+      setTimeout(() => haptic('medium'), 50);
+    }
+    if (key === 'audio' && next) {
+      setTimeout(() => speak('Descrição em áudio ativada.'), 50);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -55,7 +59,7 @@ export default function AccessibilityScreen({ navigation }) {
             return (
               <Pressable
                 key={t.id}
-                onPress={() => setTextSize(t.id)}
+                onPress={() => update('textSize', t.id)}
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
                 accessibilityLabel={`Texto ${t.label}`}
@@ -77,10 +81,22 @@ export default function AccessibilityScreen({ navigation }) {
                   key={o.key}
                   label={o.label}
                   description={o.description}
-                  value={settings[o.key]}
+                  value={!!current(o.key)}
                   onValueChange={() => toggle(o.key)}
                 />
               ))}
+              {section.title === 'Feedback sensorial' && (
+                <ToggleRow
+                  label="Leitor de tela"
+                  description={
+                    screenReaderOn
+                      ? 'Ativo no aparelho (TalkBack/VoiceOver). Toque para abrir os ajustes.'
+                      : 'Desativado no aparelho. Toque para abrir os ajustes de acessibilidade.'
+                  }
+                  value={screenReaderOn}
+                  onValueChange={openSystemSettings}
+                />
+              )}
             </View>
           </View>
         ))}
@@ -89,7 +105,7 @@ export default function AccessibilityScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 18, paddingBottom: spacing.xl },
   section: {
@@ -115,4 +131,4 @@ const styles = StyleSheet.create({
   sizeCardActive: { borderColor: colors.primary, backgroundColor: colors.primaryDark },
   sizeSample: { color: colors.text, fontFamily: fonts.title },
   sizeLabel: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 13, marginTop: 6 },
-});
+}));

@@ -1,10 +1,10 @@
-import { View, Text, ScrollView, Alert, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ScreenHeader from '../Components/ScreenHeader';
 import MenuRow from '../Components/MenuRow';
 import comingSoon from '../Utils/ComingSoon';
 import { useAuth } from '../Context/AuthContext';
-import { colors, fonts, spacing } from '../Theme';
+import { colors, fonts, spacing, makeStyles } from '../Theme';
 
 export default function SettingsScreen({ navigation }) {
   const { signOut } = useAuth();
@@ -44,7 +44,7 @@ export default function SettingsScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 18, paddingBottom: spacing.xl },
   section: {
@@ -55,4 +55,4 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm + 4,
   },
   group: { gap: 12 },
-});
+}));

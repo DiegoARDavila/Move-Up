@@ -6,14 +6,13 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  StyleSheet,
   Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../Components/Button';
 import Input from '../Components/Input';
 import { useAuth, authErrorMessage } from '../Context/AuthContext';
-import { colors, fonts } from '../Theme';
+import { colors, fonts, makeStyles } from '../Theme';
 
 export default function LoginScreen({ navigation }) {
   const { signIn, resetPassword } = useAuth();
@@ -119,7 +118,7 @@ export default function LoginScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1, paddingHorizontal: 18, paddingTop: 48, paddingBottom: 24 },
   title: { color: colors.text, fontFamily: fonts.title, fontSize: 30 },
@@ -137,4 +136,4 @@ const styles = StyleSheet.create({
   divider: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   line: { flex: 1, height: 1, backgroundColor: colors.border },
   dividerText: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 14 },
-});
+}));

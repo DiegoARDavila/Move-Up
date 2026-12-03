@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, Pressable, Alert, StyleSheet } from 'react-native';
+import { View, Text, Pressable, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useAccessibility } from '../Context/AccessibilityContext';
 import { Ionicons } from '@expo/vector-icons';
 import Button from '../Components/Button';
 import { getWorkoutById } from '../Data/Workouts';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 const REST_SECONDS = 90;
 
@@ -21,6 +22,7 @@ function parsePrescription(prescription) {
 export default function WorkoutSessionScreen({ navigation, route }) {
   const workout = getWorkoutById(route.params?.id);
   const startedAt = useRef(Date.now());
+  const { haptic, speak, stopSpeaking } = useAccessibility();
 
   const [exIndex, setExIndex] = useState(0);
   const [setNum, setSetNum] = useState(1);
@@ -39,6 +41,21 @@ export default function WorkoutSessionScreen({ navigation, route }) {
   useEffect(() => {
     if (resting && seconds <= 0) advance();
   }, [seconds, resting]);
+ 
+  useEffect(() => {
+    if (!workout) return;
+    if (resting) {
+      speak('Descanso.');
+      return;
+    }
+    const ex = workout.exercises[exIndex];
+    const p = parsePrescription(ex.prescription);
+    const spoken = p.reps.replace('–', ' a ').replace(/s$/, '');
+    speak(`${ex.name}. Série ${setNum} de ${p.totalSets}. ${spoken} ${p.unit}.`);
+  }, [exIndex, setNum, resting]);
+
+  // Ao sair da tela, para a narração
+  useEffect(() => () => stopSpeaking(), []);
 
   if (!workout) {
     return (
@@ -67,10 +84,12 @@ export default function WorkoutSessionScreen({ navigation, route }) {
 
   function handleCompleteSet() {
     if (isLastSet && isLastExercise) {
+      haptic('success');
       const elapsedSeconds = Math.round((Date.now() - startedAt.current) / 1000);
       navigation.replace('WorkoutComplete', { id: workout.id, elapsedSeconds });
       return;
     }
+    haptic('medium');
     setSeconds(REST_SECONDS);
     setResting(true);
   }
@@ -148,7 +167,7 @@ export default function WorkoutSessionScreen({ navigation, route }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 18 },
 
   header: {
@@ -209,4 +228,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.xl,
   },
-});
+}));

@@ -1,9 +1,9 @@
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Button from '../Components/Button';
 import { getWorkoutById } from '../Data/Workouts';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 export default function WorkoutDetailScreen({ navigation, route }) {
   const workout = getWorkoutById(route.params?.id);
@@ -78,7 +78,7 @@ function Header({ title, onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   pressed: { opacity: 0.8 },
 
@@ -138,4 +138,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.xl,
   },
-});
+}));

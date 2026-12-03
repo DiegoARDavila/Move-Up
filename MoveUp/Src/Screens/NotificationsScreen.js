@@ -1,7 +1,7 @@
-import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 // Dados de exemplo (vindos do protótipo)
 const notifications = [
@@ -91,7 +91,7 @@ export default function NotificationsScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   list: { paddingHorizontal: 18, paddingBottom: spacing.xl },
 
@@ -146,4 +146,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.lg,
   },
-});
+}));

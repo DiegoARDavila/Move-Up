@@ -1,7 +1,7 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../Components/Button';
-import { colors, fonts } from '../Theme';
+import { colors, fonts, makeStyles } from '../Theme';
 
 export default function WelcomeScreen({ navigation }) {
   return (
@@ -24,7 +24,7 @@ export default function WelcomeScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 18 },
   content: { flex: 1, justifyContent: 'center' },
   brand: { color: colors.text, fontFamily: fonts.title, fontSize: 36 },
@@ -39,4 +39,4 @@ const styles = StyleSheet.create({
   headline: { color: colors.text, fontFamily: fonts.title, fontSize: 26, marginTop: 8 },
   text: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 16, marginTop: 8, lineHeight: 22 },
   footer: { paddingBottom: 24 },
-});
+}));

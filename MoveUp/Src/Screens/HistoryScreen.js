@@ -1,9 +1,9 @@
-import { View, Text, FlatList, Pressable, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { history } from '../Data/Stats';
 import { getWorkoutById } from '../Data/Workouts';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 const MONTHS = [
   'JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO',
@@ -64,7 +64,7 @@ export default function HistoryScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   list: { paddingHorizontal: 18, paddingBottom: spacing.xl },
   pressed: { opacity: 0.8 },
@@ -116,4 +116,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.lg,
   },
-});
+}));

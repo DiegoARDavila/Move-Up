@@ -1,6 +1,6 @@
-import { Text, Pressable, StyleSheet } from 'react-native';
+import { Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, fonts, spacing } from '../Theme';
+import { colors, fonts, spacing, makeStyles } from '../Theme';
 
 // Cabeçalho "‹ Título" usado nas telas internas
 export default function ScreenHeader({ title, onBack }) {
@@ -18,7 +18,7 @@ export default function ScreenHeader({ title, onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   back: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -28,4 +28,4 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   title: { color: colors.text, fontFamily: fonts.title, fontSize: 24 },
-});
+}));

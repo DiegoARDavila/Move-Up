@@ -1,8 +1,8 @@
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { getExerciseById, parsePrescription } from '../Data/Workouts';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 const REST_SECONDS = 90;
 
@@ -79,7 +79,7 @@ function Header({ title, onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
 
   header: { paddingHorizontal: 14, paddingTop: spacing.sm, height: 48, justifyContent: 'center' },
@@ -141,4 +141,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.xl,
   },
-});
+}));

@@ -1,5 +1,5 @@
-import { View, Text, StyleSheet } from 'react-native';
-import { colors, fonts } from '../Theme';
+import { View, Text } from 'react-native';
+import { colors, fonts, makeStyles } from '../Theme';
 
 export default function ScreenPlaceholder({ title }) {
   return (
@@ -9,7 +9,7 @@ export default function ScreenPlaceholder({ title }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   container: { flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
   title: { color: colors.text, fontFamily: fonts.title, fontSize: 24 },
-});
+}));

@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Button from './Button';
 import OptionCard from './OptionCard';
 import { useProfile } from '../Context/ProfileContext';
-import { colors, fonts } from '../Theme';
+import { colors, fonts, makeStyles } from '../Theme';
 
 export default function OnboardingStep({ navigation, step, title, subtitle, options, nextRoute, field }) {
   const [selected, setSelected] = useState(null);
@@ -52,7 +52,7 @@ export default function OnboardingStep({ navigation, step, title, subtitle, opti
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 18 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 },
   stepText: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 14 },
@@ -62,4 +62,4 @@ const styles = StyleSheet.create({
   subtitle: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 16, marginTop: 6, marginBottom: 24 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
   footer: { flex: 1, justifyContent: 'flex-end', paddingBottom: 24 },
-});
+}));

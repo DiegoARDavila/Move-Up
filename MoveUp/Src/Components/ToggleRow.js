@@ -1,5 +1,5 @@
-import { View, Text, Switch, StyleSheet } from 'react-native';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { View, Text, Switch } from 'react-native';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 // Linha com título, descrição e interruptor
 export default function ToggleRow({ label, description, value, onValueChange }) {
@@ -22,7 +22,7 @@ export default function ToggleRow({ label, description, value, onValueChange }) 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -37,4 +37,4 @@ const styles = StyleSheet.create({
   info: { flex: 1 },
   label: { color: colors.text, fontFamily: fonts.title, fontSize: 16 },
   description: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 13, marginTop: 3 },
-});
+}));

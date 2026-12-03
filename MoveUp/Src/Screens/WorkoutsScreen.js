@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { View, Text, FlatList, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, FlatList, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { workouts, categories as filters } from '../Data/Workouts';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 export default function WorkoutsScreen({ navigation }) {
   const [filter, setFilter] = useState('Todos');
@@ -86,7 +86,7 @@ export default function WorkoutsScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   list: { paddingHorizontal: 18, paddingBottom: spacing.xl },
   pressed: { opacity: 0.8 },
@@ -146,4 +146,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: spacing.xl,
   },
-});
+}));

@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   weeklyGoal,
@@ -7,7 +7,7 @@ import {
   streakDays,
   workoutsThisMonth,
 } from '../Data/Stats';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 const BAR_AREA = 150;
 
@@ -83,7 +83,7 @@ export default function ProgressScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 18, paddingBottom: spacing.xl },
 
@@ -146,4 +146,4 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginTop: 6,
   },
-});
+}));

@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import ScreenHeader from '../Components/ScreenHeader';
 import ToggleRow from '../Components/ToggleRow';
 import MenuRow from '../Components/MenuRow';
 import comingSoon from '../Utils/ComingSoon';
-import { colors, fonts, spacing } from '../Theme';
+import { colors, fonts, spacing, makeStyles } from '../Theme';
 
 const permissions = [
   { key: 'health', label: 'Compartilhar dados de saúde', description: 'Compartilha com profissionais conectados' },
@@ -66,7 +66,7 @@ export default function PrivacyScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 18, paddingBottom: spacing.xl },
 
@@ -95,4 +95,4 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg,
   },
   noteText: { flex: 1, color: colors.textMuted, fontFamily: fonts.body, fontSize: 14 },
-});
+}));

@@ -6,7 +6,6 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -14,7 +13,7 @@ import Button from '../Components/Button';
 import Input from '../Components/Input';
 import { useAuth, authErrorMessage } from '../Context/AuthContext';
 import { useProfile } from '../Context/ProfileContext';
-import { colors, fonts } from '../Theme';
+import { colors, fonts, makeStyles } from '../Theme';
 
 export default function SignupScreen({ navigation }) {
   const { signUp } = useAuth();
@@ -116,7 +115,7 @@ export default function SignupScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1, paddingHorizontal: 18, paddingTop: 16, paddingBottom: 24 },
   back: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' },
@@ -137,4 +136,4 @@ const styles = StyleSheet.create({
     fontSize: 13,
     textAlign: 'center',
   },
-});
+}));

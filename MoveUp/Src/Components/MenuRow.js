@@ -1,6 +1,6 @@
-import { Text, Pressable, StyleSheet } from 'react-native';
+import { Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 
 const DANGER = '#F87171';
 
@@ -19,7 +19,7 @@ export default function MenuRow({ label, onPress, danger = false, showChevron = 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -33,4 +33,4 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.8 },
   label: { color: colors.text, fontFamily: fonts.title, fontSize: 16 },
-});
+}));

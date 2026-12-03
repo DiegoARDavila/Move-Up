@@ -1,5 +1,5 @@
-import { Pressable, Text, StyleSheet } from 'react-native';
-import { colors, fonts, radius } from '../Theme';
+import { Pressable, Text } from 'react-native';
+import { colors, fonts, radius, makeStyles } from '../Theme';
 
 export default function OptionCard({ icon, label, selected, onPress }) {
   return (
@@ -15,7 +15,7 @@ export default function OptionCard({ icon, label, selected, onPress }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   card: {
     width: '48%',
     borderWidth: 1,
@@ -28,4 +28,4 @@ const styles = StyleSheet.create({
   selected: { borderColor: colors.primary, backgroundColor: colors.primaryDark },
   icon: { fontSize: 22 },
   label: { color: colors.text, fontFamily: fonts.title, fontSize: 16, marginTop: 8 },
-});
+}));

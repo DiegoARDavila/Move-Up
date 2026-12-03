@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, fonts, radius } from '../Theme';
+import { colors, fonts, radius, makeStyles } from '../Theme';
 
 export default function Input({ label, secureTextEntry, ...props }) {
   const [hidden, setHidden] = useState(!!secureTextEntry);
@@ -25,7 +25,7 @@ export default function Input({ label, secureTextEntry, ...props }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   wrapper: { marginBottom: 16 },
   label: { color: colors.text, fontFamily: fonts.subtitle, fontSize: 14, marginBottom: 8 },
   field: {
@@ -39,4 +39,4 @@ const styles = StyleSheet.create({
     height: 56,
   },
   input: { flex: 1, color: colors.text, fontFamily: fonts.body, fontSize: 16 },
-});
+}));

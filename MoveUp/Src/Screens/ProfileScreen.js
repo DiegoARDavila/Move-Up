@@ -1,9 +1,9 @@
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ScreenHeader from '../Components/ScreenHeader';
 import MenuRow from '../Components/MenuRow';
 import { workoutsThisWeek } from '../Data/Stats';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 import { useProfile } from '../Context/ProfileContext';
 
 
@@ -49,7 +49,7 @@ const user = useProfile();
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 18, paddingBottom: spacing.xl },
 
@@ -85,4 +85,4 @@ const styles = StyleSheet.create({
   goalMeta: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 14, marginTop: 4 },
 
   menu: { gap: 12, marginTop: spacing.md },
-});
+}));

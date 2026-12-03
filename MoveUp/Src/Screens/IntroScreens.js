@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import Button from '../Components/Button';
-import { colors, fonts } from '../Theme';
+import { colors, fonts, makeStyles } from '../Theme';
 
 const slides = [
   {
@@ -52,7 +52,7 @@ export default function IntroScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 18 },
   content: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   logo: {
@@ -77,4 +77,4 @@ const styles = StyleSheet.create({
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.border },
   dotActive: { width: 36, backgroundColor: colors.primary },
   footer: { gap: 12, paddingBottom: 24 },
-});
+}));

@@ -1,8 +1,8 @@
-import { View, Text, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { getWorkoutById } from '../Data/Workouts';
-import { colors, fonts, radius, spacing } from '../Theme';
+import { colors, fonts, radius, spacing, makeStyles } from '../Theme';
 import { useProfile } from '../Context/ProfileContext';
 
 
@@ -133,7 +133,7 @@ export default function HomeScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = makeStyles(() => ({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: spacing.lg - 4, paddingBottom: spacing.xl },
   pressed: { opacity: 0.8 },
@@ -242,4 +242,4 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   quickLabel: { color: colors.text, fontFamily: fonts.subtitle, fontSize: 14 },
-});
+}));

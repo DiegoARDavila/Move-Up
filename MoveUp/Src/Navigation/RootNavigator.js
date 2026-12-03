@@ -1,5 +1,6 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useAuth } from '../Context/AuthContext';
+import { useAccessibility } from '../Context/AccessibilityContext';
 import TabNavigator from './TabNavigator';
 import IntroScreen from '../Screens/IntroScreens';
 import ObjectiveScreen from '../Screens/ObjectiveScreen';
@@ -23,9 +24,10 @@ const Stack = createNativeStackNavigator();
 
 export default function RootNavigator() {
   const { user } = useAuth();
+  const { reduceMotion } = useAccessibility();
 
   return (
-    <Stack.Navigator initialRouteName={user ? 'Main' : 'Intro'} screenOptions={{ headerShown: false }}>
+    <Stack.Navigator initialRouteName={user ? 'Main' : 'Intro'} screenOptions={{ headerShown: false, animation: reduceMotion ? 'none' : 'default' }}>
       {/* Onboarding e autenticação */}
       <Stack.Screen name="Intro" component={IntroScreen} />
       <Stack.Screen name="Objective" component={ObjectiveScreen} />
